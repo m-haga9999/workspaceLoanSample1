@@ -1,23 +1,9 @@
-VERSION 5.00
-Begin {C62A69F0-16DC-11CE-9E98-00AA00574A4F} CustomerForm 
-   Caption         =   "‚¨‹q—lî•ñ"
-   ClientHeight    =   3300
-   ClientLeft      =   120
-   ClientTop       =   465
-   ClientWidth     =   4800
-   StartUpPosition =   1  'ƒI[ƒi[ ƒtƒH[ƒ€‚Ì’†‰›
-End
-Attribute VB_Name = "CustomerForm"
-Attribute VB_GlobalNameSpace = False
-Attribute VB_Creatable = False
-Attribute VB_PredeclaredId = True
-Attribute VB_Exposed = False
-Option Explicit
+ï»¿Option Explicit
 
 Private Const AGE_MAX As Currency = 150
 Private Const INCOME_MAX As Currency = 999999999999@
 
-'•”•i‚ÍƒfƒUƒCƒi[‚Å’u‚©‚¸AUserForm_Initialize ‚Åì‚é
+'éƒ¨å“ã¯ãƒ‡ã‚¶ã‚¤ãƒŠãƒ¼ã§ç½®ã‹ãšã€UserForm_Initialize ã§ä½œã‚‹
 Private WithEvents cmdCalc As MSForms.CommandButton
 Private WithEvents cmdClear As MSForms.CommandButton
 Private txtName As Object
@@ -30,22 +16,22 @@ Private mUtil As Utility
 Private Sub UserForm_Initialize()
     Set mUtil = New Utility
 
-    Me.Caption = "‚¨‹q—lî•ñ"
+    Me.Caption = "ãŠå®¢æ§˜æƒ…å ±"
     Me.Width = 260
     Me.Height = 195
 
-    Set txtName = AddTextBox("txtName", "‚¨–¼‘O", 12)
-    Set txtAge = AddTextBox("txtAge", "”N—î", 38)
-    Set txtIncome = AddTextBox("txtIncome", "”Nû(‰~)", 64)
+    Set txtName = AddTextBox("txtName", "ãŠåå‰", 12)
+    Set txtAge = AddTextBox("txtAge", "å¹´é½¢", 38)
+    Set txtIncome = AddTextBox("txtIncome", "å¹´å(å††)", 64)
 
     Set chkCivilServant = Me.Controls.Add("Forms.CheckBox.1", "chkCivilServant")
     PlaceControl chkCivilServant, 80, 90, 150
-    chkCivilServant.Caption = "Œö–±ˆõ"
+    chkCivilServant.Caption = "å…¬å‹™å“¡"
     chkCivilServant.Value = False
 
-    'WithEvents ‚Ì•Ï”‚É“ü‚ê‚é‚ÆAƒNƒŠƒbƒN‚ÌƒCƒxƒ“ƒg‚ğó‚¯æ‚ê‚é
-    Set cmdCalc = AddButton("cmdCalc", "ŒvZ", 80)
-    Set cmdClear = AddButton("cmdClear", "Œ‹‰ÊƒNƒŠƒA", 158)
+    'WithEvents ã®å¤‰æ•°ã«å…¥ã‚Œã‚‹ã¨ã€ã‚¯ãƒªãƒƒã‚¯ã®ã‚¤ãƒ™ãƒ³ãƒˆã‚’å—ã‘å–ã‚Œã‚‹
+    Set cmdCalc = AddButton("cmdCalc", "è¨ˆç®—", 80)
+    Set cmdClear = AddButton("cmdClear", "çµæœã‚¯ãƒªã‚¢", 158)
 End Sub
 
 Private Function AddButton(ByVal controlName As String, ByVal caption As String, _
@@ -83,7 +69,7 @@ Private Sub PlaceControl(ByVal target As Object, ByVal leftPos As Single, _
     target.Height = 18
 End Sub
 
-'uŒvZvƒ{ƒ^ƒ“
+'ã€Œè¨ˆç®—ã€ãƒœã‚¿ãƒ³
 Private Sub cmdCalc_Click()
     Dim cust As Customer
     Dim table As LoanTable
@@ -100,21 +86,21 @@ Private Sub cmdCalc_Click()
     Set table = New LoanTable
     foundCount = table.Calculate(cust)
 
-    ThisWorkbook.Worksheets("Œ‹‰ÊƒV[ƒg").Activate
+    ThisWorkbook.Worksheets("çµæœã‚·ãƒ¼ãƒˆ").Activate
     If foundCount = 0 Then
-        MsgBox "“–‚Ä‚Í‚Ü‚éƒf[ƒ^‚Í‚ ‚è‚Ü‚¹‚ñ", vbInformation
+        MsgBox "å½“ã¦ã¯ã¾ã‚‹ãƒ‡ãƒ¼ã‚¿ã¯ã‚ã‚Šã¾ã›ã‚“", vbInformation
     Else
-        Unload Me    'ƒtƒH[ƒ€‚ğ•Â‚¶‚ÄŒ‹‰ÊƒV[ƒg‚ğŒ©‚¹‚é
+        Unload Me    'ãƒ•ã‚©ãƒ¼ãƒ ã‚’é–‰ã˜ã¦çµæœã‚·ãƒ¼ãƒˆã‚’è¦‹ã›ã‚‹
     End If
     Exit Sub
 
 ErrHandler:
-    MsgBox "ƒGƒ‰[ " & Err.Number & ": " & Err.Description, vbCritical
-    Stop      '‚±‚±‚Å~‚Ü‚éBF8 ‚ğ2‰ñ‰Ÿ‚·‚ÆAƒGƒ‰[‚É‚È‚Á‚½s‚É–ß‚é
+    MsgBox "ã‚¨ãƒ©ãƒ¼ " & Err.Number & ": " & Err.Description, vbCritical
+    Stop      'ã“ã“ã§æ­¢ã¾ã‚‹ã€‚F8 ã‚’2å›æŠ¼ã™ã¨ã€ã‚¨ãƒ©ãƒ¼ã«ãªã£ãŸè¡Œã«æˆ»ã‚‹
     Resume
 End Sub
 
-'uŒ‹‰ÊƒNƒŠƒAvƒ{ƒ^ƒ“B“ü—Íƒ`ƒFƒbƒN‚Í‚µ‚È‚¢B“ü—Í‚µ‚½’l‚Í‚»‚Ì‚Ü‚Üc‚·
+'ã€Œçµæœã‚¯ãƒªã‚¢ã€ãƒœã‚¿ãƒ³ã€‚å…¥åŠ›ãƒã‚§ãƒƒã‚¯ã¯ã—ãªã„ã€‚å…¥åŠ›ã—ãŸå€¤ã¯ãã®ã¾ã¾æ®‹ã™
 Private Sub cmdClear_Click()
     Dim table As LoanTable
 
@@ -122,48 +108,48 @@ Private Sub cmdClear_Click()
 
     Set table = New LoanTable
     table.ClearResult
-    ThisWorkbook.Worksheets("Œ‹‰ÊƒV[ƒg").Activate
+    ThisWorkbook.Worksheets("çµæœã‚·ãƒ¼ãƒˆ").Activate
     Exit Sub
 
 ErrHandler:
-    MsgBox "ƒGƒ‰[ " & Err.Number & ": " & Err.Description, vbCritical
-    Stop      '‚±‚±‚Å~‚Ü‚éBF8 ‚ğ2‰ñ‰Ÿ‚·‚ÆAƒGƒ‰[‚É‚È‚Á‚½s‚É–ß‚é
+    MsgBox "ã‚¨ãƒ©ãƒ¼ " & Err.Number & ": " & Err.Description, vbCritical
+    Stop      'ã“ã“ã§æ­¢ã¾ã‚‹ã€‚F8 ã‚’2å›æŠ¼ã™ã¨ã€ã‚¨ãƒ©ãƒ¼ã«ãªã£ãŸè¡Œã«æˆ»ã‚‹
     Resume
 End Sub
 
-'•K{“ü—Íƒ`ƒFƒbƒNB˜R‚ê‚ğ‚Ü‚Æ‚ß‚Ä•\¦‚·‚é
+'å¿…é ˆå…¥åŠ›ãƒã‚§ãƒƒã‚¯ã€‚æ¼ã‚Œã‚’ã¾ã¨ã‚ã¦è¡¨ç¤ºã™ã‚‹
 Private Function HasAllInput() As Boolean
     Dim msg As String
     Dim firstBox As Object
 
-    CheckRequired txtName, "‚¨–¼‘O", msg, firstBox
-    CheckRequired txtAge, "”N—î", msg, firstBox
-    CheckRequired txtIncome, "”Nû", msg, firstBox
+    CheckRequired txtName, "ãŠåå‰", msg, firstBox
+    CheckRequired txtAge, "å¹´é½¢", msg, firstBox
+    CheckRequired txtIncome, "å¹´å", msg, firstBox
     HasAllInput = ShowResult(msg, firstBox)
 End Function
 
-'ƒf[ƒ^Œ^ƒ`ƒFƒbƒNB”¼Šp‚Æ‘SŠp‚Ì‚Ç‚¿‚ç‚Å‚à‚æ‚¢
+'ãƒ‡ãƒ¼ã‚¿å‹ãƒã‚§ãƒƒã‚¯ã€‚åŠè§’ã¨å…¨è§’ã®ã©ã¡ã‚‰ã§ã‚‚ã‚ˆã„
 Private Function HasNumbers() As Boolean
     Dim msg As String
     Dim firstBox As Object
 
-    CheckNumber txtAge, "”N—î", msg, firstBox
-    CheckNumber txtIncome, "”Nû", msg, firstBox
+    CheckNumber txtAge, "å¹´é½¢", msg, firstBox
+    CheckNumber txtIncome, "å¹´å", msg, firstBox
     HasNumbers = ShowResult(msg, firstBox)
 End Function
 
-'”ÍˆÍ‚ğŠm‚©‚ßAInteger ‚Æ Currency ‚É•ÏŠ·‚µ‚Ä cust ‚É“ü‚ê‚é
+'ç¯„å›²ã‚’ç¢ºã‹ã‚ã€Integer ã¨ Currency ã«å¤‰æ›ã—ã¦ cust ã«å…¥ã‚Œã‚‹
 Private Function TryReadCustomer(ByVal cust As Customer) As Boolean
     Dim value As Currency
 
     If Not mUtil.TryParseWhole(txtAge.Text, AGE_MAX, value) Then
-        TryReadCustomer = ShowResult(RangeMessage("”N—î", AGE_MAX), txtAge)
+        TryReadCustomer = ShowResult(RangeMessage("å¹´é½¢", AGE_MAX), txtAge)
         Exit Function
     End If
     cust.Age = CInt(value)
 
     If Not mUtil.TryParseWhole(txtIncome.Text, INCOME_MAX, value) Then
-        TryReadCustomer = ShowResult(RangeMessage("”Nû", INCOME_MAX), txtIncome)
+        TryReadCustomer = ShowResult(RangeMessage("å¹´å", INCOME_MAX), txtIncome)
         Exit Function
     End If
     cust.Income = value
@@ -174,14 +160,14 @@ Private Function TryReadCustomer(ByVal cust As Customer) As Boolean
 End Function
 
 Private Function RangeMessage(ByVal label As String, ByVal maxValue As Currency) As String
-    RangeMessage = label & "‚Í0‚©‚ç" & Format$(maxValue, "#,##0") & _
-                   "‚Ü‚Å‚Ì®”‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢"
+    RangeMessage = label & "ã¯0ã‹ã‚‰" & Format$(maxValue, "#,##0") & _
+                   "ã¾ã§ã®æ•´æ•°ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„"
 End Function
 
 Private Sub CheckRequired(ByVal box As Object, ByVal label As String, _
                           ByRef msg As String, ByRef firstBox As Object)
     If mUtil.IsBlankText(box.Text) Then
-        msg = msg & label & "‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢" & vbCrLf
+        msg = msg & label & "ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„" & vbCrLf
         If firstBox Is Nothing Then Set firstBox = box
     End If
 End Sub
@@ -189,12 +175,12 @@ End Sub
 Private Sub CheckNumber(ByVal box As Object, ByVal label As String, _
                         ByRef msg As String, ByRef firstBox As Object)
     If Not mUtil.IsNumberText(box.Text) Then
-        msg = msg & label & "‚Í”š‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢" & vbCrLf
+        msg = msg & label & "ã¯æ•°å­—ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„" & vbCrLf
         If firstBox Is Nothing Then Set firstBox = box
     End If
 End Sub
 
-'ƒƒbƒZ[ƒW‚ª‚È‚¯‚ê‚Î TrueB‚ ‚ê‚Î•\¦‚µAÅ‰‚Ì€–Ú‚ÉƒJ[ƒ\ƒ‹‚ğˆÚ‚µ‚Ä False
+'ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãŒãªã‘ã‚Œã° Trueã€‚ã‚ã‚Œã°è¡¨ç¤ºã—ã€æœ€åˆã®é …ç›®ã«ã‚«ãƒ¼ã‚½ãƒ«ã‚’ç§»ã—ã¦ False
 Private Function ShowResult(ByVal msg As String, ByVal firstBox As Object) As Boolean
     If Len(msg) = 0 Then
         ShowResult = True
